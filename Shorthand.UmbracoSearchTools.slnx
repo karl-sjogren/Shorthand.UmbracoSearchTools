@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Shorthand.UmbracoSearchTools/Shorthand.UmbracoSearchTools.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Shorthand.UmbracoSearchTools.Tests/Shorthand.UmbracoSearchTools.Tests.csproj" />
+    <Project Path="test/Shorthand.UmbracoSearchTools.TestHelpers/Shorthand.UmbracoSearchTools.TestHelpers.csproj" />
+  </Folder>
+</Solution>

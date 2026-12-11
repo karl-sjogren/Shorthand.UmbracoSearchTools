@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Shorthand.UmbracoSearchTools</PackageId>
+    <Product>Shorthand.UmbracoSearchTools</Product>
+    <Title>Shorthand.UmbracoSearchTools</Title>
+    <Description>Backoffice tools for Umbraco Search: clear the database cache for index values and list the Lucene field names of Examine indexes.</Description>
+    <Authors>Karl-Johan Sjögren</Authors>
+    <RepositoryUrl>https://github.com/karl-sjogren/Shorthand.UmbracoSearchTools/</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/karl-sjogren/Shorthand.UmbracoSearchTools/</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>umbraco umbraco-marketplace search examine lucene</PackageTags>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <!-- Central package management - no versions -->
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms.Api.Common" />
+    <PackageReference Include="Umbraco.Cms.Api.Management" />
+    <PackageReference Include="Umbraco.Cms.Web.Common" />
+    <PackageReference Include="Umbraco.Cms.Search.Provider.Examine" />
+
+    <!--
+      Taken as a direct dependency since the composer registers an OpenAPI document, and the
+      Microsoft.AspNetCore.OpenApi/Microsoft.OpenApi versions must match the host site or the
+      document fails to appear.
+    -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Don't include the client folder as part of packaging nuget build -->
+    <Content Remove="Client\**" />
+
+    <!-- However make the umbraco-package.json visible to the solution -->
+    <None Include="Client\public\umbraco-package.json" Pack="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\" />
+  </ItemGroup>
+
+  <!--
+    The backoffice client is built separately with Vite into wwwroot. Refuse to pack without it,
+    otherwise the package would ship without its backoffice extension.
+  -->
+  <Target Name="EnsureClientBuilt" BeforeTargets="GenerateNuspec">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)\wwwroot\App_Plugins\ShorthandUmbracoSearchTools\shorthand-umbraco-search-tools.js')"
+           Text="The backoffice client has not been built. Run 'yarn' and 'yarn build' in src/Shorthand.UmbracoSearchTools/Client before packing." />
+  </Target>
+
+</Project>
