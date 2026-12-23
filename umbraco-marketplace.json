@@ -1,0 +1,31 @@
+{
+  "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
+  "Title": "Shorthand Search tools",
+  "Description": "Backoffice tools for Umbraco Search with the Examine provider. Clear the cached index values before a rebuild, and list the Lucene field names in an index.",
+  "Category": "Search",
+  "AlternateCategory": "Developer Tools",
+  "AuthorDetails": {
+    "Name": "Karl-Johan Sjögren",
+    "Url": "https://karl-sjogren.com/",
+    "ImageUrl": "https://github.com/karl-sjogren.png"
+  },
+  "Tags": ["search", "examine", "lucene", "index", "cache", "backoffice"],
+  "LicenseTypes": ["Free"],
+  "PackageType": "Package",
+  "DocumentationUrl": "https://github.com/karl-sjogren/Shorthand.UmbracoSearchTools#readme",
+  "IssueTrackerUrl": "https://github.com/karl-sjogren/Shorthand.UmbracoSearchTools/issues",
+  "Screenshots": [
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/karl-sjogren/Shorthand.UmbracoSearchTools/refs/heads/develop/resources/marketplace/lucene-fields.png",
+      "Caption": "The Lucene fields box on the index page, filtered by name."
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/karl-sjogren/Shorthand.UmbracoSearchTools/refs/heads/develop/resources/marketplace/clear-value-cache-action.png",
+      "Caption": "The Clear value cache action, next to Rebuild."
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/karl-sjogren/Shorthand.UmbracoSearchTools/refs/heads/develop/resources/marketplace/clear-value-cache.png",
+      "Caption": "The confirmation shown before the value cache is cleared."
+    }
+  ]
+}
