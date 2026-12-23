@@ -68,7 +68,8 @@ supported value and the default. The package dependency range is
 
 ## Releasing
 
-Maintain the `Version` value in `Directory.Build.props`. After the release
+Maintain the `Version` value in `Directory.Build.props`, and update the install
+command in `umbraco-marketplace-readme.md` to match. After the release
 commit reaches `main`, create and push the matching version tag, for example
 `19.0.0`. The tag must match the configured version and point to a commit on
 `main`. CI runs the tests, builds the client, packs and publishes the package,
